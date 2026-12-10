@@ -1,0 +1,46 @@
+
+/* An editorial study card, using the same paper and ink as the reading deck. */
+.smartIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(214px, 0.72fr);
+  gap: 14px 26px;
+  align-items: end;
+  border-inline-start: 4px solid var(--forest);
+  background: var(--surface);
+}
+.smartLead h2 { margin: 7px 0; }
+.smartLead p { margin: 0; font-size: var(--body-size); }
+.smartLead .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--forest); }
+.smartControls { display: grid; grid-template-columns: minmax(100px, 1fr) auto; gap: 6px 8px; align-items: end; }
+.smartControls label { grid-column: 1 / -1; font-size: var(--assist); color: var(--muted); }
+.smartControls select { width: 100%; }
+.smartControls .button { justify-content: center; }
+.smartCounts { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 18px; min-width: 0; line-height: 1.55; font-size: var(--assist); }
+.smartIntro > .smartCounts { grid-column: 1 / -1; border-block-start: 1px solid var(--line); padding-top: 11px; }
+.smartCounts b { color: var(--forest); }
+.smartRadar { grid-column: 1 / -1; min-width: 0; }
+.smartRadar > summary { padding-inline: 2px; }
+.smartRadarGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.smartRadarGrid > section { padding: 8px 0; min-width: 0; }
+.smartRadarRow { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: var(--assist); padding: 4px 0; }
+.smartRadarRow span:last-child { white-space: nowrap; color: var(--forest); }
+.smartSession { padding: 9px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 10px); margin: 0 0 12px; }
+.smartSession > b { display: block; margin-bottom: 2px; font-size: var(--body-size); }
+.smartGrades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
+.smartGrades .tagBtn { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 58px; padding: 7px 10px; margin: 0; line-height: 1.4; text-align: start; }
+.smartGrades .tagBtn strong { font-size: var(--body-size); }
+.smartGrades .tagBtn span { font-size: var(--assist); }
+.smartGrades .tagBtn[aria-pressed=true] { outline: 2px solid var(--forest); outline-offset: -2px; color: var(--forest); }
+.smartNote { grid-column: 1 / -1; margin-block: 4px; font-size: var(--assist); color: var(--muted); }
+.orderSubmit { margin-top: 12px; }
+.recallTerm { margin-block: 8px; }
+.recallTerm > summary { margin-bottom: 8px; }
+@media(max-width: 640px) {
+  .smartIntro { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .smartControls { grid-template-columns: minmax(95px, 1fr) minmax(140px, 1.25fr); }
+  .smartControls select, .smartControls button { min-height: 48px; }
+  .smartRadarGrid { grid-template-columns: 1fr; }
+  .smartCounts { gap: 4px 13px; }
+  .smartGrades { gap: 5px; }
+  .smartGrades .tagBtn { padding: 6px; min-width: 48px; min-height: 60px; }
+}

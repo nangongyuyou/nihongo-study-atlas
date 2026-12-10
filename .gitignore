@@ -1,0 +1,17 @@
+__pycache__/
+.build/
+.local-keys/
+.work/
+dist/
+*.apk
+*.jks
+*.keystore
+*.p12
+*.local
+.env
+state.json
+verified/
+editions/atlas-web/data/
+editions/atlas-web/assets/audio/
+editions/atlas-web/assets/fonts/
+editions/atlas-web/assets/illustrations/

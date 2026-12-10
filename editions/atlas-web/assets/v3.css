@@ -1,0 +1,85 @@
+/* Flow, type and navigation for the printed-book layout. */
+:root.night{--muted:#bdcdbc;--text:#e2ebde;--ink:#e6efd9;--forest:#b0d8bc;--clay:#ffb7a1;--gold:#e5c47c;--line:#708675;--paper:#152620;--surface:#20322b;--tint:#2c4437;--v3-accent:#b8e0c0}
+:root{--v3-accent:#2f674e}
+#main .inlineTerm,#main [role=button].inlineTerm{display:inline;min-inline-size:0;min-block-size:0;min-width:0;min-height:0;padding:0 2px;vertical-align:baseline;font-size:inherit;line-height:inherit;color:inherit;white-space:normal;border:0;border-bottom:1px dashed var(--forest);border-radius:2px;background:none;box-shadow:none;cursor:pointer}
+#main .inlineTerm:active,#main .inlineTerm:focus-visible{color:var(--ink);background:var(--tint)}
+p:has(ruby),li:has(ruby),dd:has(ruby),td:has(ruby),.qOption:has(ruby),.readingPassage:has(ruby),.microCompare:has(ruby),.lb-jp:has(ruby){line-height:2.1}
+.chapterRibbon{font-size:var(--body-size);margin:0 0 15px;max-inline-size:45em;border-inline-start:2px solid var(--forest);padding-inline-start:12px}
+.nextLinkNote{max-inline-size:48em;margin:24px 0 12px;padding-inline-start:12px;border-left:2px solid var(--line);color:var(--muted)}
+.glossaryPills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 20px}
+.glossaryPills button{min-height:48px;min-width:48px;padding-inline:13px;border-radius:22px;border:1px solid var(--line);color:var(--forest);background:var(--surface)}
+/* Natural picture-text pairs. The supporting prose remains in the reading sequence. */
+.v3Core{display:grid;gap:19px}
+.v3Core>.workcard{margin:0;padding:clamp(16px,2vw,25px)}
+.v3CoreTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.v3CoreTitle h3{line-height:1.4;margin:0}
+.v3Scene{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden;min-width:0}
+.v3Scene>.plate{display:block;width:100%;border-radius:0}
+.v3Scene img,.artFigure img,.v3Scene .studyFigure{width:100%;height:auto;max-height:none}
+.v3SceneTitle{display:block;padding:10px 13px 0;font-size:var(--title-size);line-height:1.35}
+.sceneTeaching{padding:12px 13px 14px;color:var(--text);display:grid;gap:12px}
+.sceneTeaching h4{margin:0 0 4px;color:var(--forest);font-size:16px;line-height:1.35}
+.sceneTeaching p{margin:0}
+.sceneObservation,.scenePit{font-size:var(--body-size);line-height:1.72}
+.scenePit{border-inline-start:3px solid var(--clay);padding-inline-start:10px}
+.scenePit h4{color:var(--clay)}
+.sceneLines{display:grid;gap:10px;min-width:0}
+.sceneLine{border-top:1px solid var(--line);padding-top:7px;min-width:0}
+.sceneLine .speaker{color:var(--muted);font-size:var(--assist);min-height:21px}
+.sceneLine .jpExample{line-height:2.1;font-size:var(--example-size)}
+.sceneLine button{margin-top:4px}
+.sceneGalleryFilters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.sceneGalleryFilters label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.sceneGalleryFilters select{min-height:48px}
+.galleryGrid .miniSceneTitle{margin:9px 10px 0}
+.galleryGrid .v3Scene{margin:0}
+.galleryGrid .v3Scene+button{margin:7px 10px}
+.extraScenes>.v3Scene{max-width:760px}
+.lessonRevisit{outline:3px solid var(--forest);outline-offset:4px;scroll-margin-top:calc(var(--header) + 110px)}
+.revisitBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.revisitBar button,.revisitBar .tagBtn{min-height:48px}
+.lightWithTeaching{grid-template-rows:auto minmax(0,1fr) auto auto}
+.lightTeaching{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;max-height:min(40dvh,380px);overflow:auto;overscroll-behavior:contain;width:min(100%,780px);margin:auto;touch-action:pan-y}
+.lightTeaching summary{padding:11px 14px;min-height:48px;cursor:pointer;color:var(--ink)}
+.lightTeaching h4{font-size:var(--assist)}
+.lightTeaching button.audio{min-width:48px;min-height:48px;background:var(--tint);color:var(--ink)}
+.lightTeaching .sceneLine .jpExample{font-size:22px}
+.lightWithTeaching header h2{max-width:46rem;overflow-wrap:anywhere}
+:root.night img[data-origin="original-redraw"]{filter:brightness(.75) saturate(.87) contrast(.92)}
+:root.night svg[data-origin="original-redraw"]{filter:brightness(.93) saturate(.83)}
+:root.night .artFigure,.night .v3Scene,.night .chapterRibbon{background:var(--surface)}
+:root.night .coverArt{background:#223a33}
+:root.night .atlasHero{background:#284139;color:var(--ink)}
+:root.night .heroCopy :is(h1,p,.textLink,.eyebrow){color:var(--ink)}
+:root.night .coverArt figcaption{background:#1c302aee;color:var(--ink)}
+:root.night .coverArt figcaption button{color:var(--ink)}
+.audio.isSpeaking,.lb-sound.isSpeaking{background:var(--tint);outline:2px solid var(--forest);outline-offset:1px}
+.audio.isSpeaking .icon,.lb-sound.isSpeaking svg{animation:v3-ease-audio 1.35s ease-in-out infinite alternate}
+@keyframes v3-ease-audio{to{opacity:.47;transform:scale(.87)}}
+/* Mobile lab geometry stays in one coordinate space; the old text-only strip is not mounted. */
+.labViewport{max-width:100%;min-width:0;margin-block:7px 0}
+.labSlicePair{display:none}
+.labViewport .lb-art{display:block}
+.labViewport .lb-art text,.labViewport .lbSlice text{font-size:18px}
+.labViewport .lb-art .lb-svg-jp,.labViewport .lbSlice .lb-svg-jp{font-size:25px}
+.labViewport .lb-art .lb-svg-kanji,.labViewport .lbSlice .lb-svg-kanji{font-size:34px}
+@media(max-width:640px){
+  main .v3Scene{margin-inline:-7px}
+  .v3Core>.workcard{padding:12px}
+  .v3Core>.workcard .v3Scene{margin-inline:-12px;border-inline:0;border-radius:5px}
+  .v3Scene .plate,.galleryGrid .v3Scene .plate{min-height:48px}
+  .lightTeaching[open]{max-height:36dvh}
+  .labViewport.labPan{overflow-x:auto;overscroll-behavior-inline:contain;padding-bottom:5px;scrollbar-width:thin;border-radius:8px}
+  .labViewport.labPan .lb-art{width:max(100%,510px);max-width:none}
+  .labViewport.labCompact .lb-art{width:100%;min-width:0}
+  .labViewport.labDivided>.lb-art{display:none}
+  .labSlicePair{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .labSlice{display:block;width:100%;height:auto;cursor:zoom-in;border:1px solid var(--line);border-radius:8px}
+  .labViewport.labCompact .lb-svg-mini,.labViewport.labCompact .lb-svg-tiny{font-size:17px}
+  #main select,#main .lightTeaching summary{min-height:48px}
+  .thumbNav{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+  html:has(.thumbNav) #main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.audio.isSpeaking .icon,.lb-sound.isSpeaking svg{animation:none}}
+
+:root.night .v3Scene svg[data-origin="original-redraw"],:root.night .lightWithTeaching svg[data-artwork]{filter:brightness(.76) saturate(.87)}
